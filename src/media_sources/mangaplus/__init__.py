@@ -64,6 +64,17 @@ class MangaPlusSource(PullSource[Chapter]):
 
         return chapters
 
+    async def test(self):
+        print("testing pull...")
+        result = await self.pull()
+        assert result, "result is empty"
+        print(result)
+
+        # print("testing download...")
+        # async with aiofiles.tempfile.TemporaryDirectory() as tmpdir:
+        #     await self.download_chapter(next(iter(result)), Path(tmpdir) / "chapter.zip")
+        #     print("Downloaded", (Path(tmpdir) / "chapter.zip").stat().st_size, "bytes")
+
 
 # async def download_chapter(client: AsyncClient, chapter: Chapter, path: Path | None = None):
 #     url = f"{BASE_URL}/api{chapter.chapter_download}"
