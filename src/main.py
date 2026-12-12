@@ -68,8 +68,6 @@ async def on_mangamoins_chapter(src: MangaMoinsSource, chapter: MangaMoinsChapte
     await src.download_chapter(
         chapter,
         path=path,
-        cookies={c["name"]: c["value"] for c in src.cookies},
-        user_agent=src.user_agent,
     )
 
 
